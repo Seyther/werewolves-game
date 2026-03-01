@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Werewolves Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="theme-dark phase-lobby">
+    <div id="stars"></div>
+    <div id="moon"></div>
+    <div id="sun"></div>
+
+    <div class="container">
+        <!-- Main Game UI Window -->
+        <main class="game-window glass-panel">
+
+            <header class="game-header">
+                <h1 class="logo">Werewolves</h1>
+                <div id="game-status" class="status-badge">Lobby</div>
+                <div id="phase-timer" class="timer-badge hidden">--</div>
+                <div id="day-counter" class="day-badge hidden">Day 0</div>
+            </header>
+
+            <!-- LOBBY SCREEN -->
+            <section id="screen-lobby" class="screen active">
+                <div class="welcome-box">
+                    <h2>Join the Village</h2>
+                    <p>Enter your name to start playing.</p>
+                    <div class="input-group">
+                        <input type="text" id="player-name-input" placeholder="Your Name" maxlength="15"
+                            autocomplete="off" />
+                        <button id="join-btn" class="btn primary">Join</button>
+                    </div>
+                </div>
+
+                <div id="lobby-controls" class="lobby-controls hidden">
+                    <h3>Players (<span id="player-count">0</span>/12)</h3>
+                    <ul id="lobby-player-list" class="player-list">
+                        <!-- Players injected here -->
+                    </ul>
+                    <div class="actions">
+                        <button id="fill-bots-btn" class="btn secondary">Auto Fill Bots</button>
+                        <button id="start-game-btn" class="btn primary pulse">Start Game</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROLE REVEAL SCREEN -->
+            <section id="screen-role-reveal" class="screen hidden">
+                <div class="role-card-container">
+                    <h2>Your Role</h2>
+                    <div class="role-card glass-panel interactive">
+                        <div class="role-icon" id="my-role-icon">❓</div>
+                        <h3 id="my-role-name">Hidden</h3>
+                        <p id="my-role-desc">Your goal will be revealed shortly.</p>
+                    </div>
+                    <p class="fade-text">The game will begin momentarily...</p>
+                </div>
+            </section>
+
+            <!-- ACTIVE GAME SCREEN -->
+            <section id="screen-game" class="screen hidden">
+                <div class="game-layout">
+                    <!-- Left: Player Grid -->
+                    <div class="players-section">
+                        <h3>Village Square</h3>
+                        <div id="game-player-grid" class="player-grid">
+                            <!-- Player cards injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Action Panel / Chat / Logs -->
+                    <div class="action-section glass-panel">
+                        <div class="action-header">
+                            <h3 id="action-prompt">Waiting...</h3>
+                        </div>
+                        <div class="action-body" id="action-content">
+                            <p class="instructions" id="action-instructions">The sun is shining. Discuss who might be
+                                the werewolf.</p>
+                            <!-- Action buttons (vote/target) injected here if applicable -->
+                        </div>
+                        <div class="logs" id="game-logs">
+                            <!-- Game event logs -->
+                        </div>
+                        <div id="chat-container" class="chat-container hidden">
+                            <input type="text" id="chat-input" placeholder="Type a message..." maxlength="100" />
+                            <button id="chat-send-btn" class="btn primary">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GAME OVER SCREEN -->
+            <section id="screen-game-over" class="screen hidden">
+                <div class="game-over-box">
+                    <h2 id="winner-text">Game Over</h2>
+                    <p>The truth has been revealed.</p>
+                    <div class="final-roles" id="final-roles-list">
+                        <!-- Final roles -->
+                    </div>
+                    <button id="play-again-btn" class="btn secondary">Play Again</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+
+</html>
