@@ -179,6 +179,10 @@ socket.on('whisperError', (msg) => {
     addLog(`⚠️ Whisper failed: ${msg}`, true);
 });
 
+socket.on('chatError', (msg) => {
+    addLog(`⚠️ ${msg}`, true);
+});
+
 // Utility to prevent basic XSS in chat
 function escapeHTML(str) {
     return str.replace(/[&<>'"]/g,
@@ -210,7 +214,8 @@ function updateUI(state) {
     gameStatusBadge.textContent = state.state;
     if (state.dayCount > 0) {
         dayBadge.classList.remove('hidden');
-        dayBadge.textContent = `Day ${state.dayCount}`;
+        const phasePrefix = state.state === 'Night Phase' ? 'Night' : 'Day';
+        dayBadge.textContent = `${phasePrefix} ${state.dayCount}`;
     }
 
     function updateTimerDisplay(endTime) {
@@ -486,6 +491,7 @@ function updateActionPanel(state) {
         } else if (myRole === 'Seer') {
             actionInstructions.textContent = "Choose a player to investigate. Click a player card.";
         } else {
+            actionInstructions.textContent = "The village is sleeping. You have no night action.";
             selectedTargetId = null; // Villagers don't act
         }
     }

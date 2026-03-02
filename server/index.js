@@ -70,24 +70,17 @@ io.on('connection', (socket) => {
             game.phaseEndTime = Date.now() + 5000;
             broadcastState();
 
-            // Set night timer
+            // 5 seconds showing roles, then 15 seconds of initial discussion
             setTimeout(() => {
-                game.startNightPhase();
-                game.phaseEndTime = Date.now() + 30000;
-                broadcastState(); // Update that night has started
+                game.startDayPhase();
+                game.phaseEndTime = Date.now() + 15000;
+                broadcastState();
 
-                // Trigger bot actions after a delay (between 5 and 15 seconds)
-                const botDelay = 5000 + Math.random() * 10000;
+                // Start night after discussion
                 setTimeout(() => {
-                    game.triggerBotNightActions();
-                    broadcastState();
-                }, botDelay);
-
-                // Set sunrise timer
-                setTimeout(() => {
-                    handleSunrise();
-                }, 30000); // 30 seconds for night actions
-            }, 5000); // 5 seconds showing roles before night
+                    transitionToNight();
+                }, 15000);
+            }, 5000);
         }
     });
 
@@ -164,6 +157,11 @@ io.on('connection', (socket) => {
                         sender: player.name,
                         message: message
                     });
+                }
+            } else {
+                // Feedback for restricted chat
+                if (game.state === 'Night Phase' && player.role !== Roles.WEREWOLF) {
+                    socket.emit('chatError', 'The village is sleeping. You cannot talk at night.');
                 }
             }
         }
